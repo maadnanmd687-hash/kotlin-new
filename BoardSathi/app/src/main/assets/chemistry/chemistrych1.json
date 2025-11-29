@@ -1,0 +1,184 @@
+{
+  "subtitle": "ब्रह्मास्त्र सीरीज (PYQs + Model Set + Sent-Up) कक्षा 10",
+  "chapterName": "01: रासायनिक अभिक्रिया",
+  "questionsCount": "23 Qs",
+  "timerText": "15 Sec",
+  "pages": [
+    {
+      "type": "pre-welcome",
+      "content": "start-button"
+    },
+    {
+      "type": "welcome",
+      "visualContent": "<svg viewBox='0 0 200 300' class='w-full h-full'><defs><linearGradient id='chemGrad' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#ef4444' stop-opacity='0.8'/><stop offset='100%' stop-color='#991b1b' stop-opacity='1'/></linearGradient><filter id='blurFilter'><feGaussianBlur in='SourceGraphic' stdDeviation='2' /></filter></defs><path d='M85,100 Q75,80 85,60 Q95,40 85,20' fill='none' stroke='#fff' stroke-width='3' opacity='0.5' filter='url(#blurFilter)'><animate attributeName='d' values='M85,100 Q75,80 85,60 Q95,40 85,20;M85,100 Q95,80 85,60 Q75,40 85,20;M85,100 Q75,80 85,60 Q95,40 85,20' dur='3s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.5;0;0.5' dur='3s' repeatCount='indefinite'/></path><path d='M100,100 Q110,80 100,60 Q90,40 100,20' fill='none' stroke='#fff' stroke-width='3' opacity='0.3' filter='url(#blurFilter)'><animate attributeName='d' values='M100,100 Q110,80 100,60 Q90,40 100,20;M100,100 Q90,80 100,60 Q110,40 100,20;M100,100 Q110,80 100,60 Q90,40 100,20' dur='4s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.3;0;0.3' dur='4s' repeatCount='indefinite'/></path><path d='M70,100 L70,130 L40,250 Q30,280 100,280 Q170,280 160,250 L130,130 L130,100' fill='none' stroke='#fff' stroke-width='2' /><path d='M75,130 L45,250 Q40,270 100,270 Q160,270 155,250 L125,130' fill='url(#chemGrad)' opacity='0.8'><animate attributeName='fill-opacity' values='0.8;0.6;0.8' dur='2s' repeatCount='indefinite'/></path><circle cx='100' cy='250' r='3' fill='#fff' opacity='0.7'><animate attributeName='cy' values='250;130' dur='2s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.7;0' dur='2s' repeatCount='indefinite'/></circle><circle cx='80' cy='240' r='2' fill='#fff' opacity='0.5'><animate attributeName='cy' values='240;140' dur='3s' repeatCount='indefinite'/><animate attributeName='opacity' values='0.5;0' dur='3s' repeatCount='indefinite'/></circle></svg>"
+    },
+    {
+      "type": "question",
+      "qText": "1. श्वसन किस प्रकार की रासायनिक अभिक्रिया है?",
+      "years": "(BSEB 2016, 2017, 2021, 2022, 2023, Sent-up 2026)",
+      "options": ["(A) उपचयन", "(B) संयोजन", "(C) ऊष्माक्षेपी", "(D) ऊष्माशोषी"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "2. Fe₂O₃ + 2Al → Al₂O₃ + 2Fe ऊपर दी गई अभिक्रिया किस प्रकार की है?",
+      "years": "(BSEB 2019, 2021, 2022)",
+      "options": ["(A) संयोजन अभिक्रिया", "(B) द्विविस्थापन अभिक्रिया", "(C) वियोजन अभिक्रिया", "(D) विस्थापन अभिक्रिया"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "3. सिल्वर क्लोराइड (AgCl) का रंग क्या है?",
+      "years": "(BSEB 2014, 2019, 2020, 2022, 2023)",
+      "options": ["(A) श्वेत", "(B) पीला", "(C) हरा", "(D) काला"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "4. शाक-सब्जियों का विघटित होकर कम्पोस्ट बनना किस अभिक्रिया का उदाहरण है?",
+      "years": "(BSEB 2017, 2018, 2021, Sent-up 2026)",
+      "options": ["(A) ऊष्माशोषी", "(B) ऊष्माक्षेपी", "(C) उभयगामी", "(D) प्रतिस्थापन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "5. CuO + H₂ → Cu + H₂O किस प्रकार की अभिक्रिया है?",
+      "years": "(BSEB 2016, 2020)",
+      "options": ["(A) उपचयन", "(B) अपचयन", "(C) उदासीनीकरण", "(D) रेडॉक्स"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "6. जब मैग्नीशियम फीता को जलाया जाता है, तो उत्पन्न आग की लौ होती है:",
+      "years": "(BSEB 2018, 2019, 2024)",
+      "options": ["(A) पीली", "(B) नीली", "(C) चमकीला उजला", "(D) लाल"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "7. चिप्स की थैली में कौन सी गैस भरी रहती है?",
+      "years": "(BSEB 2018)",
+      "options": ["(A) ऑक्सीजन", "(B) नाइट्रोजन", "(C) क्लोरीन", "(D) हाइड्रोजन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "8. दूध से दही बनना कैसा परिवर्तन है?",
+      "years": "(BSEB 2017)",
+      "options": ["(A) भौतिक", "(B) रासायनिक", "(C) (A) और (B) दोनों", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "9. लोहे पर जंग लगना (Rusting) कौन सी क्रिया है?",
+      "years": "(BSEB 2016)",
+      "options": ["(A) संक्षारण", "(B) विकृतगंधिता", "(C) विस्थापन", "(D) वियोजन"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "10. Zn + CuSO₄ → ZnSO₄ + Cu, ऊपर दी गई रासायनिक अभिक्रिया किस प्रकार की है?",
+      "years": "(BSEB 2018, 2024)",
+      "options": ["(A) संयोजन अभिक्रिया", "(B) विस्थापन अभिक्रिया", "(C) द्विविस्थापन अभिक्रिया", "(D) वियोजन अभिक्रिया"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "11. अभिक्रिया CaO + H₂O → Ca(OH)₂ किस प्रकार की अभिक्रिया है?",
+      "years": "(BSEB 2020, 2023)",
+      "options": ["(A) वियोजन", "(B) संयोजन", "(C) विस्थापन", "(D) द्विविस्थापन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "12. निम्नलिखित में से कौन ऑक्सीकरण की क्रिया नहीं है?",
+      "years": "(BSEB 2021, Sent-up 2026)",
+      "options": ["(A) दहन", "(B) श्वसन", "(C) भोजन का पचना", "(D) अवक्षेपण"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "13. जल के विद्युत अपघटन में कैथोड पर कौन सा गैस मुक्त होता है?",
+      "years": "(BSEB 2024, Model 2026)",
+      "options": ["(A) ऑक्सीजन", "(B) हाइड्रोजन", "(C) A और B दोनों", "(D) ओजोन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "14. जब किसी अभिक्रिया के समय किसी पदार्थ में ऑक्सीजन की वृद्धि होती है, तो क्या कहा जाता है?",
+      "years": "(BSEB 2020)",
+      "options": ["(A) उपचयन", "(B) अपचयन", "(C) संक्षारण", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "15. समीकरण CaCO₃(s) → CaO(s)+CO₂(g) किस प्रकार का समीकरण है?",
+      "years": "(BSEB 2020)",
+      "options": ["(A) वियोजन", "(B) संयोजन", "(C) उभयगामी", "(D) प्रतिस्थापन"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "16. जिंक तथा सल्फ्यूरिक अम्ल के बीच अभिक्रिया से कौन-सी गैस निकलती है?",
+      "years": "(BSEB 2018)",
+      "options": ["(A) O₂", "(B) CO₂", "(C) H₂", "(D) N₂"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "17. 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g) यह एक... अभिक्रिया है।",
+      "years": "(BSEB 2022)",
+      "options": ["(A) संयोजन", "(B) विस्थापन", "(C) वियोजन", "(D) द्विविस्थापन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "18. 2AgBr → 2Ag + Br₂ यह अभिक्रिया एक... का उदाहरण है।",
+      "years": "(BSEB 2024)",
+      "options": ["(A) ऊष्मीय वियोजन", "(B) प्रकाशीय वियोजन", "(C) विद्युत वियोजन", "(D) संयोजन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "19. रासायनिक अभिक्रिया में भाग लेने वाले पदार्थ को कहा जाता है:",
+      "years": "(BSEB 2016)",
+      "options": ["(A) अभिकारक", "(B) उत्पाद", "(C) (A) और (B) दोनों", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "20. निम्नलिखित में से कौन संयोजन अभिक्रिया है?",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) Zn + H₂SO₄ → ZnSO₄ + H₂", "(B) 2Cu + O₂ → 2CuO", "(C) CaCO₃ → CaO + CO₂", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "21. वसायुक्त खाद्य सामग्री को विकृतगंधी होने से बचाने के लिए उसमें मिलाए जानेवाले पदार्थ को क्या कहते हैं?",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) अपचायक", "(B) प्रति-अपचायक", "(C) उपचायक", "(D) प्रति-उपचायक (Antioxidant)"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "22. नीचे दी गई अभिक्रिया के संबंध में कौन-सा कथन सत्य है? ZnO + C → Zn + CO",
+      "years": "(Model 2026)",
+      "options": ["(A) ZnO उपचयित हो रहा है", "(B) कार्बन अपचयित हो रहा है", "(C) कार्बन उपचयित हो रहा है", "(D) कार्बन मोनो-ऑक्साइड उपचयित हो रहा है"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "23. निम्नांकित में कौन गैस चूना जल को दूधिया कर देती है?",
+      "years": "(Model 2026)",
+      "options": ["(A) CO", "(B) CO₂", "(C) O₂", "(D) Cl₂"],
+      "correctIndex": 1
+    },
+    {
+      "type": "end",
+      "title": "धन्यवाद",
+      "subtitle": "Board Sathi",
+      "message": "हमेशा आपके साथ है",
+      "visualContent": "<svg viewBox='0 0 300 300' class='w-full h-full heart-pulse'><defs><linearGradient id='heartGradient' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:#ec4899;stop-opacity:0.9' /><stop offset='100%' style='stop-color:#be185d;stop-opacity:1' /></linearGradient><filter id='glow' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='5' result='coloredBlur'/><feMerge><feMergeNode in='coloredBlur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><path d='M150,250 C50,180 20,130 20,80 C20,40 50,20 90,20 C120,20 140,40 150,60 C160,40 180,20 210,20 C250,20 280,40 280,80 C280,130 250,180 150,250 Z' fill='rgba(255,255,255,0.05)' stroke='rgba(255,255,255,0.5)' stroke-width='2' filter='url(#glow)' /><path d='M150,240 C60,175 35,130 35,85 C35,55 55,35 85,35 C110,35 130,55 150,75 C170,55 190,35 215,35 C245,35 265,55 265,85 C265,130 240,175 150,240 Z' fill='url(#heartGradient)' opacity='0.8' transform='scale(0.9) translate(15,15)' /><path d='M60,60 Q80,40 100,60' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='3' stroke-linecap='round' /><circle cx='230' cy='70' r='5' fill='rgba(255,255,255,0.8)' /></svg>"
+    }
+  ]
+}

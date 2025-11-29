@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Board Sathi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Tiro+Devanagari+Hindi:wght@400;700&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE LAYOUT (Black Background) --- */
+        html, body { font-family: 'Inter', sans-serif; background-color: #000000; color: #e6edf3; overscroll-behavior: none; overflow: hidden; height: 100%; width: 100%; margin: 0; padding: 0; touch-action: none; }
+        .hindi { font-family: 'Tiro Devanagari Hindi', serif; }
+        .mono-font { font-family: 'Roboto Mono', monospace; }
+        #main-app { height: 100%; width: 100%; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+
+        /* 16:9 Ratio Container */
+        #scale-wrapper { width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; position: relative; background-color: #050505; overflow: hidden; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
+        #page-container { width: 100%; height: 100%; position: relative; z-index: 5; }
+
+        /* --- WELCOME & END CARD STYLES --- */
+        .welcome-card { width: 100%; height: 100%; background-color: #000; border-radius: 1rem; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+        .welcome-card.start-theme { border: 0.2vw solid #ef4444; box-shadow: 0 0 1.5vw rgba(239, 68, 68, 0.2), inset 0 0 2vw rgba(239, 68, 68, 0.1); }
+        .welcome-card.end-theme { border: 0.2vw solid #22c55e; box-shadow: 0 0 1.5vw rgba(34, 197, 94, 0.2), inset 0 0 2vw rgba(34, 197, 94, 0.1); }
+
+        /* --- START BUTTON --- */
+        .pre-welcome-layout { display: flex; width: 100%; height: 100%; justify-content: center; align-items: center; background: transparent; }
+        #start-button { width: 6vw; height: 6vw; background-color: #ef4444; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 0 2vw rgba(239, 68, 68, 0.7); border: 0.2vw solid rgba(255,255,255,0.2); transition: all 0.3s ease; transform: scale(1); }
+        #start-button:active { transform: scale(0.9); }
+
+        /* --- CINEMATIC INTRO --- */
+        .intro-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; justify-content: center; align-items: center; pointer-events: none; opacity: 0; }
+        .intro-overlay.visible { opacity: 1; }
+        .intro-container { position: relative; display: flex; align-items: center; justify-content: center; }
+        .intro-bracket { font-size: 12vw; color: #ef4444; font-weight: 300; opacity: 0; transform: scale(0.8); }
+        .intro-text { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 6vw; color: #fff; text-transform: uppercase; margin: 0 1vw; letter-spacing: -0.2vw; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); background: linear-gradient(to bottom, #fff 50%, #ccc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        @keyframes bracket-in { 0% { opacity: 0; transform: scale(1.5); letter-spacing: 5vw; } 50% { opacity: 1; transform: scale(1); letter-spacing: 0; } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes text-reveal-up { 0% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transform: translateY(20px); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateY(0); } }
+        @keyframes scene-exit { 0% { transform: scale(1); opacity: 1; filter: blur(0px); } 100% { transform: scale(1.2); opacity: 0; filter: blur(10px); } }
+
+        /* --- CONTENT PAGE STYLES --- */
+        .welcome-layout { display: flex; width: 100%; height: 100%; opacity: 0; }
+        .welcome-left { width: 50%; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 6vw; z-index: 10; }
+        .welcome-right { width: 50%; height: 100%; position: relative; display: flex; justify-content: center; align-items: center; }
+        .hero-title { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 5.5vw; line-height: 0.9; color: #fff; text-transform: uppercase; margin-bottom: 1vw; letter-spacing: -0.05em; }
+        .hero-subtitle { font-family: 'Tiro Devanagari Hindi', serif; font-size: 2.2vw; color: #ef4444; font-weight: 600; margin-bottom: 0.5vw; }
+        .stat-box { background: rgba(255,255,255,0.05); border-left: 0.3vw solid #ef4444; padding: 1vw 1.5vw; margin-bottom: 1vw; backdrop-filter: blur(5px); width: fit-content; }
+        .stat-label { color: #9ca3af; font-size: 0.9vw; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2vw; }
+        .stat-value { color: #fff; font-size: 1.6vw; font-weight: 700; }
+        .stat-value.hindi-text { font-family: 'Tiro Devanagari Hindi', serif; }
+
+        /* Animations for Visuals */
+        .flask-container { width: 25vw; height: 35vw; position: relative; }
+        @keyframes liquid-sway { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.95) scaleX(1.02); } }
+        @keyframes bubble-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-100px); opacity: 0; } }
+        .heart-pulse { animation: heartbeat 2s ease-in-out infinite; transform-origin: center; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 15% { transform: scale(1.05); } 30% { transform: scale(1); } 45% { transform: scale(1.05); } 60% { transform: scale(1); } 100% { transform: scale(1); } }
+        @keyframes slide-in-left { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fade-in-right { from { opacity: 0; transform: scale(0.9); filter: blur(10px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+
+        /* --- CANVAS (Drawing) --- */
+        #persistent-canvas, #highlight-canvas, #drawing-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; mix-blend-mode: screen; }
+        #persistent-canvas { z-index: 90; }
+        #highlight-canvas { z-index: 91; }
+        #drawing-canvas { z-index: 100; }
+        #drawing-canvas.active { pointer-events: auto; cursor: crosshair; }
+
+        /* --- QUESTION CARDS --- */
+        .page { display: none; width: 100%; height: 100%; }
+        .page.active { display: block; }
+        .content-card { width: 100%; height: 100%; background: #0d0d0d; border: 0.2vw solid #30363d; border-radius: 1rem; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+        .content-card.timer-glow-active { animation: border-glow-sequence 15s linear forwards; }
+        @keyframes border-glow-sequence { 0%, 50% { border-color: #ec4899; box-shadow: 0 0 2.5vw 0.6vw rgba(236, 72, 153, 0.8); } 100% { border-color: #30363d; box-shadow: none; } }
+        .paused-animation, .paused-animation * { animation-play-state: paused !important; transition: none !important; }
+
+        /* Wiper Beam */
+        .scan-beam { position: absolute; left: 0; width: 100%; height: 1px; background: transparent; box-shadow: none; z-index: 200; display: none; pointer-events: none; opacity: 0; }
+        @keyframes scan-up { from { top: 100%; } to { top: 0%; } }
+        @keyframes scan-down { from { top: 0%; } to { top: 100%; } }
+
+        /* Glow Effects */
+        .content-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 1rem; pointer-events: none; z-index: 100; box-shadow: inset 0 0 0 0 rgba(236, 72, 153, 0); animation: none; }
+        @keyframes glow-bottom-border { 0% { box-shadow: inset 0 0 0 0 rgba(236, 72, 153, 0); } 50% { box-shadow: inset 0 -2vw 2.5vw 0.5vw rgba(236, 72, 153, 0.9); } 100% { box-shadow: inset 0 0 0 0 rgba(236, 72, 153, 0); } }
+        @keyframes glow-top-border { 0% { box-shadow: inset 0 0 0 0 rgba(236, 72, 153, 0); } 50% { box-shadow: inset 0 2vw 2.5vw 0.5vw rgba(236, 72, 153, 0.9); } 100% { box-shadow: inset 0 0 0 0 rgba(236, 72, 153, 0); } }
+        .glow-bottom::before { animation: glow-bottom-border 0.7s ease-out forwards; }
+        .glow-top::before { animation: glow-top-border 0.7s ease-out forwards; }
+
+        .gradient-line-pink { height: 0.6vw; width: 100%; background-image: linear-gradient(90deg, #f472b6, #db2777); position: absolute; top: 0; left: 0; z-index: 10; }
+        .question-headline { background-color: #161b22; padding: 1.2vw 2.5vw; border-radius: 0.8rem; border: 0.15vw solid #facc15; color: #fde047; text-align: center; box-shadow: 0 0.4vw 1vw -0.2vw rgba(250, 204, 21, 0.4); position: relative; overflow: hidden; z-index: 2; font-size: 2.3vw; font-weight: bold; line-height: 1.3; width: 90%; margin-bottom: 0.5vw; }
+        .question-timer-bar-container { width: 100%; height: 0.5vw; background-color: #1e3a2b; position: absolute; bottom: 0; left: 0; z-index: 20; }
+        .question-timer-bar-fill { width: 0; height: 100%; background-color: #22c55e; box-shadow: 0 0 0.8vw #22c55e; }
+        @keyframes fill-timer { 0% { width: 0%; } 100% { width: 100%; } }
+        .bseb-years { background-color: #21262d; color: #9ca3af; font-size: 1.4vw; font-family: 'Roboto Mono', monospace; padding: 0.3vw 1vw; border-radius: 9999px; border: 0.1vw solid #30363d; display: inline-block; margin-bottom: 1.5vw; }
+        .center-layout-wrapper { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; width: 100%; padding: 2vw 4vw; position: relative; z-index: 1; }
+        .options-grid { display: flex; flex-direction: column; gap: 1.2vw; width: 90%; align-items: flex-start; }
+        .option { background-color: #161b22; padding: 0.8vw 2vw; border-radius: 0.6rem; border: 0.15vw solid #0ea5e9; font-family: 'Tiro Devanagari Hindi', serif; font-size: 2vw; display: block; text-align: left; color: #38bdf8; transition: all 0.2s ease; cursor: default; width: 50%; position: relative; overflow: hidden; visibility: hidden; opacity: 0; transform: translateY(15px); box-shadow: 0 0.3vw 0.5vw -0.1vw rgba(0, 0, 0, 0.5); }
+        .option.visible { visibility: visible; opacity: 1; transform: translateY(0); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+        .option.correct { background-color: #16a34a; border-color: #22c55e; color: #ffffff; transform: scale(1.02) !important; box-shadow: 0 0 1.5vw rgba(34, 197, 94, 0.6); z-index: 10; }
+        @keyframes slide-light-option { 0% { left: -50px; opacity: 0.8; } 100% { left: 120%; opacity: 0; } }
+        .option.option-beam-animated::after { content: ''; position: absolute; top: -10%; height: 120%; left: -50px; width: 40px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0)); transform: skewX(-20deg); animation: slide-light-option 0.6s ease-out forwards; }
+
+        /* --- TOUCH ZONES & PALETTE --- */
+        .touch-zone { position: absolute; top: 0; bottom: 0; z-index: 50; background: transparent; }
+        #left-touch-zone { left: 0; width: 15%; }
+        #right-touch-zone { right: 0; width: 15%; }
+        #center-touch-zone { left: 15%; width: 70%; }
+        #color-palette { position: absolute; top: 2.5vw; left: 50%; transform: translateX(-50%); background: rgba(22, 27, 34, 0.95); border: 0.1vw solid #30363d; border-radius: 999px; padding: 0.6vw 1.2vw; display: flex; gap: 1vw; align-items: center; z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 0.5vw 1.5vw rgba(0,0,0,0.5); }
+        #color-palette.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0.5vw); }
+        .color-swatch { width: 2.5vw; height: 2.5vw; border-radius: 50%; cursor: pointer; border: 0.15vw solid rgba(255,255,255,0.2); transition: transform 0.2s; position: relative; }
+        .color-swatch:active { transform: scale(0.9); }
+        .swatch-red { background-color: #ff4d4d; box-shadow: 0 0 0.5vw #ff4d4d; }
+        .swatch-yellow { background-color: #facc15; box-shadow: 0 0 0.5vw #facc15; }
+        .swatch-pink { background-color: #ec4899; box-shadow: 0 0 0.5vw #ec4899; }
+        .swatch-grad-purple-blue { background: linear-gradient(135deg, #8B5CF6, #3B82F6); box-shadow: 0 0 0.5vw #8B5CF6; }
+        .swatch-grad-pink-orange { background: linear-gradient(135deg, #EC4899, #F59E0B); box-shadow: 0 0 0.5vw #EC4899; }
+        .swatch-grad-green-teal { background: linear-gradient(135deg, #10B981, #06B6D4); box-shadow: 0 0 0.5vw #10B981; }
+        .swatch-grad-peach { background: linear-gradient(135deg, #FDBA74, #F472B6); box-shadow: 0 0 0.5vw #FDBA74; }
+        .swatch-icon { background-color: #30363d; border: 0.15vw solid #8b949e; display: flex; align-items: center; justify-content: center; }
+        .swatch-icon svg { width: 60%; height: 60%; stroke: #e6edf3; }
+        .swatch-icon.active-tool { border-color: #ec4899; box-shadow: 0 0 0.8vw #ec4899; }
+    </style>
+</head>
+<body>
+
+<div id="main-app">
+    <canvas id="persistent-canvas"></canvas>
+    <canvas id="highlight-canvas"></canvas>
+    <canvas id="drawing-canvas"></canvas>
+
+    <div id="color-palette">
+        <div class="color-swatch swatch-icon active-tool" id="pen-tool"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div>
+        <div class="color-swatch swatch-icon" id="highlighter-tool"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"></path><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg></div>
+        <div class="color-swatch swatch-icon" id="geometry-tool"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4z"></path><circle cx="12" cy="14" r="3"></circle></svg></div>
+        <div class="color-swatch swatch-icon" id="eraser-tool"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16C3 16 5 13 8 13C11 13 13 15 13 15L21 7L20 20Z" fill="currentColor" fill-opacity="0.5"></path></svg></div>
+        <div style="width: 1px; height: 2vw; background: #30363d; margin: 0 0.5vw;"></div>
+        <div class="color-swatch swatch-red" data-color="#ff4d4d"></div>
+        <div class="color-swatch swatch-yellow" data-color="#facc15"></div>
+        <div class="color-swatch swatch-pink" data-color="#ec4899"></div>
+        <div class="color-swatch swatch-grad-purple-blue" data-gradient='["#8B5CF6", "#3B82F6"]'></div>
+        <div class="color-swatch swatch-grad-pink-orange" data-gradient='["#EC4899", "#F59E0B"]'></div>
+        <div class="color-swatch swatch-grad-green-teal" data-gradient='["#10B981", "#06B6D4"]'></div>
+        <div class="color-swatch swatch-grad-peach" data-gradient='["#FDBA74", "#F472B6"]'></div>
+        <div class="color-swatch swatch-icon" id="trash-tool" style="margin-left: 0.5vw;"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></div>
+    </div>
+
+    <div id="left-touch-zone" class="touch-zone"></div>
+    <div id="right-touch-zone" class="touch-zone"></div>
+    <div id="center-touch-zone" class="touch-zone"></div>
+
+    <div id="scale-wrapper">
+        <div id="intro-overlay" class="intro-overlay">
+            <div class="intro-container">
+                <div class="intro-bracket">[</div>
+                <div class="intro-text">Board Sathi</div>
+                <div class="intro-bracket">]</div>
+            </div>
+        </div>
+        <div id="page-container"></div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        window.focus();
+
+        // --- GLOBAL DATA ---
+        let pagesData = [];
+
+        // --- BRIDGE FUNCTION: Loads Data from Android (JSON) ---
+        window.loadChapterData = function(jsonString) {
+            try {
+                const data = JSON.parse(jsonString);
+                pagesData = [];
+
+                // 1. Pre-Welcome
+                pagesData.push({ isPreWelcome: true, content: `<div class="welcome-card start-theme"><div class="pre-welcome-layout"><div id="start-button"></div></div></div>` });
+
+                // 2. Welcome Page
+                const welcomeVisual = data.visualContent || '';
+                pagesData.push({
+                    isWelcome: true,
+                    content: `<div class="welcome-card start-theme"><div id="welcome-content-wrapper" class="welcome-layout"><div class="welcome-left"><h1 class="hero-title">Board<br>Sathi</h1><h2 class="hero-subtitle">${data.subtitle}</h2><div class="mt-4 space-y-2"><div class="stat-box"><div class="stat-label">Chapter</div><div class="stat-value hindi-text">${data.chapterName}</div></div><div class="flex gap-4"><div class="stat-box"><div class="stat-label">Questions</div><div class="stat-value">${data.questionsCount}</div></div><div class="stat-box"><div class="stat-label">Timer</div><div class="stat-value">${data.timerText}</div></div></div></div></div><div class="welcome-right"><div class="flask-container">${welcomeVisual}</div></div></div></div>`
+                });
+
+                // 3. Questions & End Page
+                if(data.pages) {
+                    data.pages.forEach(p => {
+                        if(p.type === 'question') {
+                            pagesData.push({ question: p.qText, years: p.years, options: p.options, answerIndex: p.correctIndex });
+                        } else if (p.type === 'end') {
+                            const endVisual = p.visualContent || '';
+                            pagesData.push({ isWelcome: true, content: `<div class="welcome-card end-theme"><div class="welcome-layout" style="opacity:1; animation: none;"><div class="welcome-left"><h1 class="hero-title">${p.title}</h1><h2 class="hero-subtitle">${p.subtitle}</h2><div class="mt-2 text-gray-400" style="font-size: 1.5vw; font-family: 'Tiro Devanagari Hindi', serif;">${p.message}</div><div class="mt-4 space-y-2"><div class="stat-box" style="border-color: #22c55e;"><div class="stat-label">Session</div><div class="stat-value hindi-text">समाप्त</div></div></div></div><div class="welcome-right"><div class="flask-container">${endVisual}</div></div></div></div>` });
+                        }
+                    });
+                }
+                init();
+            } catch (e) { console.error("Error loading JSON", e); }
+        };
+
+        // --- LOGIC VARS ---
+        const pageContainer = document.getElementById('page-container');
+        let currentPageIndex = 0, questionTimer = null, currentStepInPage = 0, optionTimers = [], totalPages = 0, isFrozen = false, stepStartTime = 0, timeElapsedBeforeFreeze = 0;
+
+        // Drawing Vars & History
+        const canvasDraw = document.getElementById('drawing-canvas'), ctxDraw = canvasDraw.getContext('2d');
+        const canvasHighlight = document.getElementById('highlight-canvas'), ctxHighlight = canvasHighlight.getContext('2d');
+        const canvasPersistent = document.getElementById('persistent-canvas'), ctxPersistent = canvasPersistent.getContext('2d');
+        let currentCtx = ctxDraw, isDrawing = false, isDragging = false, currentPenColor = '#ff4d4d', currentPenGradientStops = null, activeTool = 'pen', currentStroke = [], hasPersistentContent = false, tapCount = 0, tapTimer = null, twoFingerTapStart = false;
+
+        // Undo/Redo Stacks
+        let historyStack = [];
+        let historyStep = -1;
+
+        const colorPalette = document.getElementById('color-palette'), swatches = document.querySelectorAll('.color-swatch'), eraserTool = document.getElementById('eraser-tool'), geometryTool = document.getElementById('geometry-tool'), trashTool = document.getElementById('trash-tool'), highlighterTool = document.getElementById('highlighter-tool'), penTool = document.getElementById('pen-tool');
+
+        // Left Zone Click Logic
+        const leftZone = document.getElementById('left-touch-zone');
+        let leftZoneClickTimer = null;
+        let tapCountLeft = 0;
+
+        function resizeCanvas() {
+            [canvasDraw, canvasHighlight, canvasPersistent].forEach(c => { c.width = window.innerWidth; c.height = window.innerHeight; });
+            // If resizing clears canvas, we should ideally redraw from history, but for now simple resize.
+        }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+        // --- HISTORY (Undo/Redo) ---
+        function saveHistory() {
+            historyStep++;
+            if (historyStep < historyStack.length) { historyStack.length = historyStep; } // Remove future steps if new action
+
+            // We save the state of persistent and highlight canvas
+            historyStack.push({
+                persistent: ctxPersistent.getImageData(0, 0, canvasPersistent.width, canvasPersistent.height),
+                highlight: ctxHighlight.getImageData(0, 0, canvasHighlight.width, canvasHighlight.height)
+            });
+
+            // Limit stack to 20 to save memory
+            if(historyStack.length > 20) {
+                historyStack.shift();
+                historyStep--;
+            }
+        }
+
+        function undo() {
+            if (historyStep > 0) {
+                historyStep--;
+                restoreHistory(historyStep);
+            } else if (historyStep === 0) {
+                 // Undo to initial blank state
+                 historyStep = -1;
+                 clearAllCanvasesAndReset();
+            }
+        }
+
+        function redo() {
+            if (historyStep < historyStack.length - 1) {
+                historyStep++;
+                restoreHistory(historyStep);
+            }
+        }
+
+        function restoreHistory(stepIndex) {
+            const state = historyStack[stepIndex];
+            ctxPersistent.putImageData(state.persistent, 0, 0);
+            ctxHighlight.putImageData(state.highlight, 0, 0);
+            hasPersistentContent = true; // Assuming if we undo/redo there is content
+        }
+
+        // --- NAVIGATION LOGIC ---
+        function init() {
+            pageContainer.innerHTML = ''; totalPages = pagesData.length;
+            pagesData.forEach((pageData, index) => pageContainer.appendChild(createPage(pageData, index)));
+
+            // Left Zone: Navigation (Unfrozen) OR Undo/Redo (Frozen)
+            leftZone.addEventListener('click', (e) => {
+                e.preventDefault();
+                if(!isFrozen) {
+                    handlePrev();
+                } else {
+                    // Drawing Mode: Undo/Redo logic
+                    tapCountLeft++;
+                    if (tapCountLeft === 1) {
+                        leftZoneClickTimer = setTimeout(() => {
+                            undo();
+                            tapCountLeft = 0;
+                        }, 250);
+                    } else if (tapCountLeft === 2) {
+                        clearTimeout(leftZoneClickTimer);
+                        redo();
+                        tapCountLeft = 0;
+                    }
+                }
+            });
+
+            document.getElementById('right-touch-zone').addEventListener('click', (e) => { e.preventDefault(); if(!isFrozen) handleNext(); });
+
+            // Center Zone: Double tap to freeze/unfreeze
+            document.getElementById('center-touch-zone').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (currentPageIndex === 0) return;
+                tapCount++;
+                if (tapTimer) clearTimeout(tapTimer);
+                tapTimer = setTimeout(() => {
+                    if (tapCount === 2) toggleFreeze(false);
+                    tapCount = 0;
+                }, 300);
+            });
+
+            showPage(0);
+        }
+
+        // ... (Intro, CreatePage, ShowPage, HandleNext/Prev, RunPageStep functions remain EXACTLY the same) ...
+        function playIntro() {
+            const overlay = document.getElementById('intro-overlay'), brackets = document.querySelectorAll('.intro-bracket'), text = document.querySelector('.intro-text'), welcomeContent = document.getElementById('welcome-content-wrapper');
+            overlay.style.display = 'flex'; overlay.classList.add('visible');
+            brackets.forEach(b => { b.style.animation = 'bracket-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards'; });
+            setTimeout(() => { text.style.animation = 'text-reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards'; }, 400);
+            setTimeout(() => { overlay.style.animation = 'scene-exit 0.8s ease-in-out forwards'; setTimeout(() => { overlay.style.display = 'none'; if(welcomeContent) { welcomeContent.style.opacity = '1'; document.querySelector('.welcome-left').style.animation = 'slide-in-left 1s cubic-bezier(0.22, 1, 0.36, 1) forwards'; document.querySelector('.welcome-right').style.animation = 'fade-in-right 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards'; } }, 600); }, 2000);
+        }
+        function createPage(pageData, index) {
+            const page = document.createElement('div'); page.id = `page-${index}`; page.className = 'page';
+            if (pageData.isPreWelcome || pageData.isWelcome) {
+                page.innerHTML = pageData.content;
+                if(pageData.isPreWelcome) page.querySelector('#start-button').addEventListener('click', (e) => { e.preventDefault(); handleNext(); });
+            } else {
+                const optionsHtml = pageData.options.map((option, i) => `<div id="page-${index}-option-${i}" class="option smart-box">${option}</div>`).join('');
+                const yearsHtml = pageData.years ? `<div class="bseb-years smart-box">${pageData.years}</div>` : '';
+                page.innerHTML = `<div class="content-card" id="page-${index}-content-card"><div id="page-${index}-top-line" class="gradient-line-pink"></div><div class="center-layout-wrapper"><div class="question-headline hindi smart-box"><h2>${pageData.question}</h2><div class="question-timer-bar-container"><div id="page-${index}-question-timer" class="question-timer-bar-fill"></div></div></div><div class="text-center">${yearsHtml}</div><div class="options-grid">${optionsHtml}</div></div><div id="beam-${index}" class="scan-beam"></div></div>`;
+            }
+            return page;
+        }
+        function showPage(index) {
+            if (index < 0 || index >= totalPages) return;
+            cleanUpPage(currentPageIndex);
+            const activePage = document.querySelector('.page.active'); if (activePage) activePage.classList.remove('active');
+            const newPage = document.getElementById(`page-${index}`); if (newPage) newPage.classList.add('active');
+            currentPageIndex = index; currentStepInPage = 0; timeElapsedBeforeFreeze = 0;
+            if (pagesData[currentPageIndex].isWelcome || pagesData[currentPageIndex].isPreWelcome) currentStepInPage = 2;function showPage(index) {
+    // ... पुराना कोड ...
+
+    const currentPage = pagesData[index];
+
+    // --- NEW LOGIC FOR DOT ---
+    if (window.Android) {
+        if (currentPage.isPreWelcome || currentPage.isWelcome || currentPage.type === 'end') {
+            window.Android.setDotVisibility(true); // Show Dot
+        } else {
+            window.Android.setDotVisibility(false); // Hide Dot (Question Page)
+        }
+    }
+
+    // ... बाकी कोड ...
+}
+        }
+        function handleNext() {
+            if (currentStepInPage === 3) return;
+            if (currentPageIndex === 0) { const page0 = document.getElementById('page-0'); page0.style.animation = 'page-fade-out 0.5s ease-out forwards'; setTimeout(() => { showPage(currentPageIndex + 1); playIntro(); }, 500); return; }
+            const pageData = pagesData[currentPageIndex];
+            if (pageData.isWelcome || currentStepInPage === 2) { if (currentPageIndex < totalPages - 1) { if (hasPersistentContent) runWiperAnimation(false, () => showPage(currentPageIndex + 1)); else showPage(currentPageIndex + 1); } }
+            else if (currentStepInPage === 0 || currentStepInPage === 1) runPageStep();
+        }
+        function handlePrev() {
+            if (currentStepInPage === 3) return;
+            if (currentPageIndex > 1) { if (hasPersistentContent) runWiperAnimation(false, () => showPage(currentPageIndex - 1)); else showPage(currentPageIndex - 1); }
+        }
+        function runPageStep() {
+            const pageData = pagesData[currentPageIndex];
+            if (pageData.isWelcome || pageData.isPreWelcome) return;
+            switch (currentStepInPage) {
+                case 0:
+                    pageContainer.querySelectorAll(`#page-${currentPageIndex} .option`).forEach((opt, i) => { const t = setTimeout(() => opt.classList.add('visible'), i * 100); optionTimers.push(t); });
+                    document.getElementById(`page-${currentPageIndex}-content-card`).classList.add('timer-glow-active');
+                    document.getElementById(`page-${currentPageIndex}-question-timer`).style.animation = 'fill-timer 15s linear forwards';
+                    stepStartTime = Date.now(); questionTimer = setTimeout(runPageStep, 15000); currentStepInPage = 1; break;
+                case 1:
+                    if (questionTimer) clearTimeout(questionTimer);
+                    document.getElementById(`page-${currentPageIndex}-question-timer`).style.animationPlayState = 'paused';
+                    currentStepInPage = 3;
+                    const answerIndex = pageData.answerIndex; const correctOption = document.getElementById(`page-${currentPageIndex}-option-${answerIndex}`);
+                    if (correctOption) { correctOption.classList.add('option-beam-animated'); setTimeout(() => { correctOption.classList.add('correct'); currentStepInPage = 2; }, 600); } else { currentStepInPage = 2; } break;
+            }
+        }
+
+        // --- CLEANUP & DRAWING LOGIC ---
+        function cleanUpPage(index) {
+            if (questionTimer) { clearTimeout(questionTimer); questionTimer = null; }
+            optionTimers.forEach(t => clearTimeout(t)); optionTimers = [];
+            isFrozen = false; clearAllCanvasesAndReset(); updateToolUI(); hidePalette();
+            const pageData = pagesData[index]; if(!pageData) return;
+            if (pageData.isWelcome || pageData.isPreWelcome) return;
+            const contentCard = document.getElementById(`page-${index}-content-card`); if (contentCard) contentCard.classList.remove('timer-glow-active', 'paused-animation', 'glow-top', 'glow-bottom');
+            const timerBar = document.getElementById(`page-${index}-question-timer`); if (timerBar) { timerBar.style.animation = 'none'; timerBar.style.width = '0%'; }
+            if (pageData.answerIndex !== undefined) { pageContainer.querySelectorAll(`#page-${index} .option`).forEach(opt => opt.classList.remove('visible', 'paused-animation')); const correctOption = document.getElementById(`page-${index}-option-${pageData.answerIndex}`); if (correctOption) correctOption.classList.remove('correct', 'option-beam-animated'); }
+        }
+
+        function clearAllCanvasesAndReset() {
+            ctxDraw.clearRect(0, 0, canvasDraw.width, canvasDraw.height);
+            ctxHighlight.clearRect(0, 0, canvasHighlight.width, canvasHighlight.height);
+            ctxPersistent.clearRect(0, 0, canvasPersistent.width, canvasPersistent.height);
+            hasPersistentContent = false;
+            // Reset History
+            historyStack = []; historyStep = -1;
+        }
+        function runWiperAnimation(keepPersistent = false, callback) {
+            const beam = document.getElementById(`beam-${currentPageIndex}`); const card = document.getElementById(`page-${currentPageIndex}-content-card`);
+            if (!beam || !card) { if(callback) callback(); return; }
+            beam.style.display = 'block'; beam.style.animation = 'scan-down 1.0s linear forwards';
+            const startTime = Date.now(); const duration = 1000; const cardRect = card.getBoundingClientRect();
+            function eraseFrame() {
+                const elapsed = Date.now() - startTime; const progress = Math.min(elapsed / duration, 1);
+                const beamYRelative = progress * cardRect.height; const beamYAbsolute = cardRect.top + beamYRelative;
+                ctxDraw.clearRect(0, 0, canvasDraw.width, beamYAbsolute); ctxHighlight.clearRect(0, 0, canvasHighlight.width, beamYAbsolute);
+                if (!keepPersistent) ctxPersistent.clearRect(0, 0, canvasPersistent.width, beamYAbsolute);
+                if (progress < 1) requestAnimationFrame(eraseFrame); else { beam.style.display = 'none'; if (!keepPersistent) hasPersistentContent = false; if (callback) callback(); }
+            } requestAnimationFrame(eraseFrame);
+        }
+
+        // Toggle Freeze (No change logic, just clear stack if needed or keep it)
+        function toggleFreeze(isTwoFingerTap = false) {
+            const contentCard = document.getElementById(`page-${currentPageIndex}-content-card`); const timerBar = document.getElementById(`page-${currentPageIndex}-question-timer`);
+            if (!isFrozen) { // FREEZE
+                isFrozen = true;
+                if (questionTimer) { clearTimeout(questionTimer); timeElapsedBeforeFreeze += (Date.now() - stepStartTime); }
+                optionTimers.forEach(t => clearTimeout(t)); optionTimers = [];
+                if(contentCard) contentCard.classList.add('paused-animation'); if(timerBar) timerBar.classList.add('paused-animation');
+                pageContainer.querySelectorAll(`#page-${currentPageIndex} .option`).forEach(opt => opt.classList.add('paused-animation'));
+                canvasDraw.classList.add('active'); activeTool = 'pen'; currentPenGradientStops = ["#EC4899", "#F59E0B"]; currentPenColor = currentPenGradientStops[0]; updateToolUI();
+                // Initial Save for Undo
+                saveHistory();
+                if (currentStepInPage >= 1 && contentCard) { contentCard.classList.add('glow-bottom'); setTimeout(() => contentCard.classList.remove('glow-bottom'), 700); }
+            } else { // UNFREEZE
+                hidePalette();
+                if (currentStepInPage >= 1) { if(contentCard) { contentCard.classList.add('glow-top'); setTimeout(() => contentCard.classList.remove('glow-top'), 700); } runWiperAnimation(isTwoFingerTap, () => finishUnfreeze()); }
+                else { ctxDraw.clearRect(0, 0, canvasDraw.width, canvasDraw.height); ctxHighlight.clearRect(0, 0, canvasHighlight.width, canvasHighlight.height); finishUnfreeze(); }
+            }
+        }
+        function finishUnfreeze() {
+            isFrozen = false; const contentCard = document.getElementById(`page-${currentPageIndex}-content-card`); const timerBar = document.getElementById(`page-${currentPageIndex}-question-timer`);
+            if(contentCard) contentCard.classList.remove('paused-animation'); if(timerBar) timerBar.classList.remove('paused-animation');
+            pageContainer.querySelectorAll(`#page-${currentPageIndex} .option`).forEach(opt => opt.classList.remove('paused-animation'));
+            if (currentStepInPage === 1) { stepStartTime = Date.now(); questionTimer = setTimeout(runPageStep, Math.max(0, 15000 - timeElapsedBeforeFreeze)); }
+            canvasDraw.classList.remove('active'); tapCount = 0; twoFingerTapStart = false; activeTool = 'pen'; currentPenColor = '#ff4d4d'; currentPenGradientStops = null; updateToolUI();
+        }
+
+        // --- TOUCH HANDLING ---
+        canvasDraw.addEventListener('touchstart', handleStart, {passive: false});
+        canvasDraw.addEventListener('touchmove', handleMove, {passive: false});
+        canvasDraw.addEventListener('touchend', handleEnd, {passive: false});
+
+        function handleStart(e) {
+            if (!isFrozen) return;
+            if (e.touches && e.touches.length === 2) { e.preventDefault(); twoFingerTapStart = true; isDrawing = false; return; }
+            const clientX = e.touches[0].clientX; const clientY = e.touches[0].clientY;
+            e.preventDefault(); isDrawing = true; isDragging = false; twoFingerTapStart = false;
+            if (activeTool === 'highlighter') currentCtx = ctxHighlight; else if (activeTool === 'eraser') currentCtx = ctxDraw; else currentCtx = ctxDraw;
+            configureContext(); currentCtx.beginPath(); currentCtx.moveTo(clientX, clientY);
+            if (activeTool === 'geometry') currentStroke = [{x: clientX, y: clientY}];
+            if (activeTool === 'eraser') { const s = 25; const clear = (ctx) => ctx.clearRect(clientX - s/2, clientY - s/2, s, s); clear(ctxDraw); clear(ctxHighlight); clear(ctxPersistent); hasPersistentContent = false; }
+        }
+
+        function handleMove(e) {
+            if (!isFrozen || !isDrawing) return;
+            e.preventDefault(); isDragging = true; twoFingerTapStart = false;
+            const clientX = e.touches[0].clientX; const clientY = e.touches[0].clientY;
+            if (activeTool === 'geometry') currentStroke.push({x: clientX, y: clientY});
+            if (activeTool === 'eraser') {
+                currentCtx.lineTo(clientX, clientY); currentCtx.stroke();
+                const eraseAll = (ctx) => { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 25; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(currentStroke[currentStroke.length -1]?.x || clientX, currentStroke[currentStroke.length -1]?.y || clientY); ctx.lineTo(clientX, clientY); ctx.stroke(); };
+                eraseAll(ctxHighlight); eraseAll(ctxPersistent); hasPersistentContent = false; currentStroke.push({x: clientX, y: clientY});
+            } else { currentCtx.lineTo(clientX, clientY); currentCtx.stroke(); }
+        }
+
+        function handleEnd(e) {
+            if (!isFrozen) return;
+            e.preventDefault();
+            if (twoFingerTapStart && !isDragging) { toggleFreeze(true); twoFingerTapStart = false; isDrawing = false; return; }
+            twoFingerTapStart = false;
+
+            if (activeTool === 'geometry' && isDragging && currentStroke.length > 10) {
+                analyzeAndCorrectShape();
+            }
+
+            currentStroke = [];
+            const clientX = e.changedTouches[0].clientX; const clientY = e.changedTouches[0].clientY;
+            if (!isDragging && isDrawing) {
+                const elements = document.elementsFromPoint(clientX, clientY); const box = elements.find(el => el.classList.contains('smart-box'));
+                if (box && activeTool === 'pen') {
+                    setContextStyle(ctxPersistent, 'persistent-highlight'); const rect = box.getBoundingClientRect(); ctxPersistent.fillRect(rect.left, rect.top, rect.width, rect.height);
+                    const timerContainer = box.querySelector('.question-timer-bar-container'); if (timerContainer) { const tRect = timerContainer.getBoundingClientRect(); ctxPersistent.globalCompositeOperation = 'destination-out'; ctxPersistent.fillRect(tRect.left, tRect.top, tRect.width, tRect.height); ctxPersistent.globalCompositeOperation = 'source-over'; } hasPersistentContent = true;
+                } else {
+                    configureContext(); if (activeTool === 'pen') currentCtx.fillRect(clientX - 1, clientY - 1, 2, 2); else if (activeTool === 'highlighter') currentCtx.fillRect(clientX - 6, clientY - 6, 12, 12);
+                    if (clientY < window.innerHeight * 0.15) togglePalette(); else if (colorPalette.classList.contains('visible')) hidePalette(); else if (clientX > window.innerWidth * 0.85) toggleFreeze(false);
+                }
+            }
+            isDrawing = false; isDragging = false; ctxDraw.beginPath(); ctxHighlight.beginPath(); ctxPersistent.beginPath();
+
+            // Save state after drawing is done
+            if(activeTool !== 'geometry') saveHistory(); // Geometry saves inside its function
+        }// --- SAMSUNG TAB A9+ TOUCH FIX (SMART LOGIC) ---
+
+            // Variables to track tap vs drag
+            let startX = 0;
+            let startY = 0;
+            let hasMovedSignificantDistance = false;
+
+            canvasDraw.addEventListener('touchstart', handleStart, {passive: false});
+            canvasDraw.addEventListener('touchmove', handleMove, {passive: false});
+            canvasDraw.addEventListener('touchend', handleEnd, {passive: false});
+
+            function handleStart(e) {
+                if (!isFrozen) return;
+
+                // Two finger tap detection
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    twoFingerTapStart = true;
+                    isDrawing = false;
+                    return;
+                }
+
+                const clientX = e.touches[0].clientX;
+                const clientY = e.touches[0].clientY;
+
+                // Store starting position
+                startX = clientX;
+                startY = clientY;
+                hasMovedSignificantDistance = false; // Reset movement flag
+
+                e.preventDefault();
+                isDrawing = true;
+                isDragging = false;
+                twoFingerTapStart = false;
+
+                // Select Context
+                if (activeTool === 'highlighter') currentCtx = ctxHighlight;
+                else if (activeTool === 'eraser') currentCtx = ctxDraw;
+                else currentCtx = ctxDraw;
+
+                configureContext();
+                currentCtx.beginPath();
+                currentCtx.moveTo(clientX, clientY);
+
+                // Geometry starts immediately
+                if (activeTool === 'geometry') currentStroke = [{x: clientX, y: clientY}];
+
+                // Eraser starts immediately
+                if (activeTool === 'eraser') {
+                    const s = 25;
+                    const clear = (ctx) => ctx.clearRect(clientX - s/2, clientY - s/2, s, s);
+                    clear(ctxDraw); clear(ctxHighlight); clear(ctxPersistent);
+                    hasPersistentContent = false;
+                }
+            }
+
+            function handleMove(e) {
+                if (!isFrozen || !isDrawing) return;
+                e.preventDefault();
+
+                const clientX = e.touches[0].clientX;
+                const clientY = e.touches[0].clientY;
+
+                // --- SAMSUNG FIX: Calculate Distance ---
+                const dist = Math.hypot(clientX - startX, clientY - startY);
+
+                // अगर 10px से ज्यादा हिला, तभी इसे "Drawing" मानो
+                if (dist > 10) {
+                    hasMovedSignificantDistance = true;
+                    isDragging = true;
+                }
+
+                if (activeTool === 'geometry') {
+                    currentStroke.push({x: clientX, y: clientY});
+                }
+
+                if (activeTool === 'eraser') {
+                    currentCtx.lineTo(clientX, clientY); currentCtx.stroke();
+                    const eraseAll = (ctx) => {
+                        ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 25; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                        ctx.beginPath(); ctx.moveTo(currentStroke[currentStroke.length -1]?.x || clientX, currentStroke[currentStroke.length -1]?.y || clientY);
+                        ctx.lineTo(clientX, clientY); ctx.stroke();
+                    };
+                    eraseAll(ctxHighlight); eraseAll(ctxPersistent);
+                    hasPersistentContent = false;
+                    currentStroke.push({x: clientX, y: clientY});
+                } else {
+                    // Only draw line if moved significantly to avoid dots on taps
+                    if (hasMovedSignificantDistance) {
+                        currentCtx.lineTo(clientX, clientY);
+                        currentCtx.stroke();
+                    } else {
+                        currentCtx.moveTo(clientX, clientY); // Keep path ready
+                    }
+                }
+            }
+
+            function handleEnd(e) {
+                if (!isFrozen) return;
+                e.preventDefault();
+
+                if (twoFingerTapStart && !isDragging) {
+                    toggleFreeze(true);
+                    twoFingerTapStart = false; isDrawing = false; return;
+                }
+                twoFingerTapStart = false;
+
+                // Geometry Logic
+                if (activeTool === 'geometry' && isDragging && currentStroke.length > 10) {
+                    analyzeAndCorrectShape();
+                }
+                currentStroke = [];
+
+                const clientX = e.changedTouches[0].clientX;
+                const clientY = e.changedTouches[0].clientY;
+
+                // --- LOGIC: TAP vs DRAW ---
+                // अगर हिला नहीं (Tap है) या बहुत कम हिला है
+                if (!hasMovedSignificantDistance) {
+
+                    // 1. Check Top Zone (Palette Toggle)
+                    if (clientY < window.innerHeight * 0.15) {
+                        togglePalette();
+                        isDrawing = false; return;
+                    }
+
+                    // 2. Check Palette Clicks (If visible)
+                    if (document.getElementById('color-palette').classList.contains('visible')) {
+                         // Let the click pass through if needed, but usually palette handles itself.
+                         // Clicking outside palette closes it
+                         hidePalette();
+                         isDrawing = false; return;
+                    }
+
+                    // 3. Check Right Zone (Unfreeze)
+                    if (clientX > window.innerWidth * 0.85) {
+                        toggleFreeze(false);
+                        isDrawing = false; return;
+                    }
+
+                    // 4. Check Smart Box (Smart Highlight)
+                    const elements = document.elementsFromPoint(clientX, clientY);
+                    const box = elements.find(el => el.classList.contains('smart-box'));
+
+                    if (box && (activeTool === 'pen' || activeTool === 'highlighter')) {
+                        // SMART HIGHLIGHT ACTION
+                        setContextStyle(ctxPersistent, 'persistent-highlight');
+                        const rect = box.getBoundingClientRect();
+                        ctxPersistent.fillRect(rect.left, rect.top, rect.width, rect.height);
+
+                        // Erase timer bar area from highlight
+                        const timerContainer = box.querySelector('.question-timer-bar-container');
+                        if (timerContainer) {
+                            const tRect = timerContainer.getBoundingClientRect();
+                            ctxPersistent.globalCompositeOperation = 'destination-out';
+                            ctxPersistent.fillRect(tRect.left, tRect.top, tRect.width, tRect.height);
+                            ctxPersistent.globalCompositeOperation = 'source-over';
+                        }
+                        hasPersistentContent = true;
+                    } else {
+                        // 5. Final Fallback: Draw a Dot (Only if it wasn't a UI action)
+                        // अब बिंदी सिर्फ तब बनेगी जब खाली जगह पर टैप करेंगे
+                        configureContext();
+                        if (activeTool === 'pen') {
+                            currentCtx.fillRect(clientX - 1, clientY - 1, 2, 2);
+                        } else if (activeTool === 'highlighter') {
+                            currentCtx.fillRect(clientX - 6, clientY - 6, 12, 12);
+                        }
+                    }
+                }
+
+                isDrawing = false;
+                isDragging = false;
+                if(activeTool !== 'geometry' && activeTool !== 'eraser') saveHistory();
+
+                ctxDraw.beginPath();
+                ctxHighlight.beginPath();
+                ctxPersistent.beginPath();
+            }
+
+        // --- GEOMETRY LOGIC (Updated with Arrow) ---
+        function analyzeAndCorrectShape() {
+            if (currentStroke.length < 5) return;
+            const totalPathLength = getPathLength(currentStroke);
+            const start = currentStroke[0];
+            const end = currentStroke[currentStroke.length - 1];
+            const distStartEnd = Math.hypot(end.x - start.x, end.y - start.y);
+            const linearity = distStartEnd / totalPathLength;
+
+            if (linearity > 0.85) {
+                // Line
+                clearAndRedrawShape('line', {start: start, end: end}); return;
+            }
+
+            const points = resamplePoints(currentStroke, 10);
+            if (points.length < 3) return;
+
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            points.forEach(p => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+            const width = maxX - minX; const height = maxY - minY; const diagonal = Math.hypot(width, height);
+
+            const isClosed = distStartEnd / totalPathLength < 0.25;
+            const simplified = simplifyPath(points, diagonal * 0.05);
+            const corners = simplified.length;
+
+            // Arrow Detection Logic: Open shape, low linearity (not straight), 2 or 3 corners (Start, Bend, End)
+            if (!isClosed && linearity < 0.9 && corners <= 3) {
+                // Simple Arrow Check: Treat as arrow if open and simple
+                 clearAndRedrawShape('arrow', {start: start, end: end});
+                 return;
+            }
+
+            if (!isClosed && linearity < 0.8 && corners <= 3) {
+                 // Arc/Curve
+                 clearAndRedrawShape('arc', { points: currentStroke }); return;
+            }
+
+            if (isClosed) {
+                const bboxArea = width * height; const polygonArea = Math.abs(calculatePolygonArea(points)); const solidity = bboxArea > 0 ? polygonArea / bboxArea : 0; let shapeType = 'circle';
+                if (solidity > 0.88) { shapeType = 'rectangle'; } else if (solidity < 0.65 && corners <= 4) { shapeType = 'triangle'; } else { if (corners > 5) shapeType = 'circle'; else if (corners === 3) shapeType = 'triangle'; else if (corners === 4 || corners === 5) shapeType = 'rectangle'; else shapeType = 'circle'; } if (shapeType === 'circle') { const ar = width / height; if (ar < 0.8 || ar > 1.2) shapeType = 'oval'; }
+                clearAndRedrawShape(shapeType, {minX, minY, width, height, start, end});
+            }
+        }
+
+        function clearAndRedrawShape(type, data) {
+            // Erase original stroke
+            ctxDraw.globalCompositeOperation = 'destination-out'; ctxDraw.lineWidth = 12; ctxDraw.lineCap = 'round'; ctxDraw.lineJoin = 'round'; ctxDraw.beginPath(); if(currentStroke.length > 0) { ctxDraw.moveTo(currentStroke[0].x, currentStroke[0].y); for(let p of currentStroke) ctxDraw.lineTo(p.x, p.y); } ctxDraw.stroke();
+
+            // Redraw perfect shape
+            ctxDraw.globalCompositeOperation = 'source-over'; ctxDraw.lineWidth = 4; setContextStyle(ctxDraw, 'pen'); ctxDraw.shadowColor = 'transparent'; ctxDraw.beginPath();
+
+            if (type === 'line') {
+                ctxDraw.moveTo(data.start.x, data.start.y); ctxDraw.lineTo(data.end.x, data.end.y);
+            } else if (type === 'arrow') {
+                // Draw Arrow
+                drawArrow(ctxDraw, data.start.x, data.start.y, data.end.x, data.end.y);
+            } else if (type === 'arc') {
+                const startPt = data.points[0]; const midPt = data.points[Math.floor(data.points.length / 2)]; const endPt = data.points[data.points.length - 1]; ctxDraw.moveTo(startPt.x, startPt.y); ctxDraw.quadraticCurveTo(midPt.x, midPt.y, endPt.x, endPt.y);
+            } else if (type === 'rectangle') {
+                ctxDraw.rect(data.minX, data.minY, data.width, data.height);
+            } else if (type === 'triangle') {
+                const midX = data.minX + data.width / 2; ctxDraw.moveTo(midX, data.minY); ctxDraw.lineTo(data.minX + data.width, data.minY + data.height); ctxDraw.lineTo(data.minX, data.minY + data.height); ctxDraw.closePath();
+            } else if (type === 'circle') {
+                const radius = Math.min(data.width, data.height) / 2; ctxDraw.arc(data.minX + data.width/2, data.minY + data.height/2, radius, 0, 2 * Math.PI);
+            } else if (type === 'oval') {
+                ctxDraw.ellipse(data.minX + data.width/2, data.minY + data.height/2, data.width/2, data.height/2, 0, 0, 2 * Math.PI);
+            }
+            ctxDraw.stroke();
+            saveHistory(); // Save after shape is corrected
+        }
+
+        // Helper for Arrow
+        function drawArrow(ctx, fromx, fromy, tox, toy) {
+            const headlen = 20; // length of head in pixels
+            const dx = tox - fromx;
+            const dy = toy - fromy;
+            const angle = Math.atan2(dy, dx);
+            ctx.moveTo(fromx, fromy);
+            ctx.lineTo(tox, toy);
+            ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+            ctx.moveTo(tox, toy);
+            ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+        }
+
+        // Helper Math Functions
+        function resamplePoints(points, spacing) { if (!points.length) return []; const newPoints = [points[0]]; let D = 0; for (let i = 1; i < points.length; i++) { const dist = Math.hypot(points[i].x - points[i-1].x, points[i].y - points[i-1].y); if (D + dist >= spacing) { const qx = points[i-1].x + ((spacing - D) / dist) * (points[i].x - points[i-1].x); const qy = points[i-1].y + ((spacing - D) / dist) * (points[i].y - points[i-1].y); newPoints.push({x: qx, y: qy}); points.splice(i, 0, {x: qx, y: qy}); D = 0; } else { D += dist; } } return newPoints; }
+        function getPathLength(pts) { let len = 0; for(let i=1; i<pts.length; i++) len += Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y); return len; }
+        function calculatePolygonArea(points) { let area = 0; for (let i = 0; i < points.length; i++) { let j = (i + 1) % points.length; area += points[i].x * points[j].y; area -= points[j].x * points[i].y; } return area / 2; }
+        function simplifyPath(points, epsilon) { if (points.length < 3) return points; let dmax = 0; let index = 0; const end = points.length - 1; for (let i = 1; i < end; i++) { const d = perpendicularDistance(points[i], points[0], points[end]); if (d > dmax) { index = i; dmax = d; } } if (dmax > epsilon) { const r1 = simplifyPath(points.slice(0, index + 1), epsilon); const r2 = simplifyPath(points.slice(index, end + 1), epsilon); return r1.slice(0, r1.length - 1).concat(r2); } else { return [points[0], points[end]]; } }
+        function perpendicularDistance(point, lineStart, lineEnd) { let dx = lineEnd.x - lineStart.x; let dy = lineEnd.y - lineStart.y; if (dx === 0 && dy === 0) return Math.hypot(point.x - lineStart.x, point.y - lineStart.y); const num = Math.abs(dy * point.x - dx * point.y + lineEnd.x * lineStart.y - lineEnd.y * lineStart.x); const den = Math.hypot(dy, dx); return num / den; }
+
+        function setContextStyle(ctx, type) { const stops = currentPenGradientStops || ["#EC4899", "#F59E0B"]; if (type !== 'eraser') { const grad = ctx.createLinearGradient(0, 0, canvasDraw.width, canvasDraw.height); grad.addColorStop(0, stops[0]); grad.addColorStop(1, stops[1]); ctx.strokeStyle = grad; ctx.fillStyle = grad; } else { ctx.strokeStyle = currentPenColor; ctx.fillStyle = currentPenColor; } }
+        function configureContext() { currentCtx.lineCap = 'round'; currentCtx.lineJoin = 'round'; if (activeTool === 'eraser') { currentCtx.globalCompositeOperation = 'destination-out'; currentCtx.lineWidth = 25; } else if (activeTool === 'highlighter') { currentCtx.globalCompositeOperation = 'source-over'; currentCtx.lineWidth = 25; setContextStyle(currentCtx, 'highlighter'); currentCtx.lineCap = 'butt'; } else { currentCtx.globalCompositeOperation = 'source-over'; currentCtx.lineWidth = 4; setContextStyle(currentCtx, 'pen'); currentCtx.shadowColor = 'transparent'; } }
+        function updateToolUI() { [penTool, eraserTool, geometryTool, highlighterTool].forEach(t => t.classList.remove('active-tool')); if (activeTool === 'pen') penTool.classList.add('active-tool'); if (activeTool === 'eraser') eraserTool.classList.add('active-tool'); if (activeTool === 'geometry') geometryTool.classList.add('active-tool'); if (activeTool === 'highlighter') highlighterTool.classList.add('active-tool'); }
+        function showPalette() { colorPalette.classList.add('visible'); } function hidePalette() { colorPalette.classList.remove('visible'); } function togglePalette() { colorPalette.classList.toggle('visible'); }
+
+        // ... Swatch Logic ...
+        swatches.forEach(swatch => { if(swatch.classList.contains('swatch-icon')) return; const setColor = (e) => { e.stopPropagation(); if(e.type === 'touchend') e.preventDefault(); const gradData = swatch.getAttribute('data-gradient'); const solidColor = swatch.getAttribute('data-color'); if (gradData) { currentPenGradientStops = JSON.parse(gradData); currentPenColor = currentPenGradientStops[0]; } else { currentPenGradientStops = null; currentPenColor = solidColor; } hidePalette(); }; swatch.addEventListener('click', setColor); swatch.addEventListener('touchend', setColor); });
+        const setTool = (toolName) => { return (e) => { e.stopPropagation(); if(e.type === 'touchend') e.preventDefault(); activeTool = toolName; updateToolUI(); hidePalette(); }; }
+        penTool.addEventListener('click', setTool('pen')); penTool.addEventListener('touchend', setTool('pen')); eraserTool.addEventListener('click', setTool('eraser')); eraserTool.addEventListener('touchend', setTool('eraser')); highlighterTool.addEventListener('click', setTool('highlighter')); highlighterTool.addEventListener('touchend', setTool('highlighter')); geometryTool.addEventListener('click', setTool('geometry')); geometryTool.addEventListener('touchend', setTool('geometry'));
+        const clearCanvas = (e) => { e.stopPropagation(); if(e.type === 'touchend') e.preventDefault(); clearAllCanvasesAndReset(); hidePalette(); }; trashTool.addEventListener('click', clearCanvas); trashTool.addEventListener('touchend', clearCanvas);
+    });
+</script>
+</body>
+</html>

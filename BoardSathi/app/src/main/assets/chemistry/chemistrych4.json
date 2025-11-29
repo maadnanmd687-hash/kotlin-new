@@ -1,0 +1,180 @@
+{
+  "subtitle": "ब्रह्मास्त्र सीरीज (PYQs + Model Set + Sent-Up)",
+  "chapterName": "04: कार्बन एवं उसके यौगिक",
+  "questionsCount": "21 Qs + Info",
+  "timerText": "15 Sec",
+  "pages": [
+    {
+      "type": "pre-welcome",
+      "content": "start-button"
+    },
+    {
+      "type": "welcome",
+      "title": "कार्बन एवं उसके यौगिक",
+      "subtitle": "Class 10 Chemistry",
+      "message": "Start Quiz",
+      "visualContent": "<svg viewBox='0 0 300 300' style='width:100%; height:100%;' preserveAspectRatio='xMidYMid meet'><defs><radialGradient id='carbonGrad' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#374151'/><stop offset='100%' stop-color='#111827'/></radialGradient><radialGradient id='hydroGrad' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#e5e7eb'/><stop offset='100%' stop-color='#9ca3af'/></radialGradient></defs><g><line x1='150' y1='150' x2='150' y2='90' stroke='#9ca3af' stroke-width='4' /><line x1='150' y1='150' x2='100' y2='190' stroke='#9ca3af' stroke-width='4' /><line x1='150' y1='150' x2='200' y2='190' stroke='#9ca3af' stroke-width='4' /><circle cx='150' cy='150' r='25' fill='url(#carbonGrad)' /><circle cx='150' cy='90' r='12' fill='url(#hydroGrad)' /><circle cx='100' cy='190' r='12' fill='url(#hydroGrad)' /><circle cx='200' cy='190' r='12' fill='url(#hydroGrad)' /><animateTransform attributeName='transform' type='rotate' from='0 150 150' to='360 150 150' dur='10s' repeatCount='indefinite'/></g></svg>"
+    },
+    {
+      "type": "question",
+      "qText": "1. सरलतम हाइड्रोकार्बन है:",
+      "years": "(BSEB 2016, 2021, 2023)",
+      "options": ["(A) मीथेन", "(B) इथेन", "(C) प्रोपेन", "(D) ब्यूटेन"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "2. -CHO अभिक्रियाशील मूलक (functional group) को कहते हैं:",
+      "years": "(BSEB 2020, 2022, 2023)",
+      "options": ["(A) एल्डिहाइड", "(B) ऐल्कोहॉल", "(C) कीटोन", "(D) कार्बोक्सिलिक अम्ल"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "3. ऐल्कोहॉल (या -OH) श्रेणी के यौगिकों में कौन-सा अभिक्रियाशील मूलक विद्यमान होता है?",
+      "years": "(BSEB 2022, 2023)",
+      "options": ["(A) -OH", "(B) -CHO", "(C) -COOH", "(D) >C=O"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "4. बेंजीन (Benzene) का अणु सूत्र क्या है?",
+      "years": "(BSEB 2019, 2020, 2021, 2023, Model 2026)",
+      "options": ["(A) C₆H₆", "(B) CH₄", "(C) C₂H₆", "(D) C₂H₄"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "5. कार्बन का कौन सा अपररूप (Allotrope) विद्युत का सुचालक है?",
+      "years": "(BSEB 2017, 2020)",
+      "options": ["(A) हीरा", "(B) ग्रेफाइट", "(C) फुलरीन", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "6. इथेनॉल (Ethanol) (या एथिल अल्कोहल) का क्रियाशील मूलक है:",
+      "years": "(BSEB 2019, 2022)",
+      "options": ["(A) -OH", "(B) -CHO", "(C) -COOH", "(D) -Cl"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "7. ऐल्केन (Alkane) का सामान्य सूत्र है:",
+      "years": "(BSEB 2018, Sent-up 2026)",
+      "options": ["(A) CₙH₂ₙ", "(B) CₙH₂ₙ₊₂", "(C) CₙH₂ₙ₋₁", "(D) CₙH₂ₙ₋₂"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "8. एसिटिक अम्ल (Acetic Acid) का IUPAC नाम है:",
+      "years": "(BSEB 2017)",
+      "options": ["(A) मेथेनोइक अम्ल", "(B) एथेनोइक अम्ल", "(C) प्रोपेनोइक अम्ल", "(D) फॉर्मिक अम्ल"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "9. CₙH₂ₙ निम्नलिखित में से किसका सामान्य सूत्र है?",
+      "years": "(BSEB 2023)",
+      "options": ["(A) एल्केन", "(B) एल्कीन", "(C) एल्काइन", "(D) प्रोपिल"],
+      "correctIndex": 1
+    },
+    {
+      "type": "welcome",
+      "title": "सामान्य सूत्र (Formulas)",
+      "subtitle": "याद रखें",
+      "message": "आगे बढ़ें",
+      "visualContent": "<div class='w-full p-2 text-sm text-white bg-gray-900 rounded-lg'><table class='w-full border border-gray-600'><thead class='bg-gray-800 text-yellow-400'><tr><th class='p-2'>श्रेणी</th><th class='p-2'>सामान्य सूत्र</th><th class='p-2'>बंध (Bond)</th></tr></thead><tbody><tr class='bg-gray-800'><td class='p-2 text-center'>Alkane</td><td class='p-2 text-center text-green-400'>CₙH₂ₙ₊₂</td><td class='p-2 text-center'>Single (-)</td></tr><tr class='bg-gray-700'><td class='p-2 text-center'>Alkene</td><td class='p-2 text-center text-yellow-400'>CₙH₂ₙ</td><td class='p-2 text-center'>Double (=)</td></tr><tr class='bg-gray-800'><td class='p-2 text-center'>Alkyne</td><td class='p-2 text-center text-red-400'>CₙH₂ₙ₋₂</td><td class='p-2 text-center'>Triple (≡)</td></tr></tbody></table></div>"
+    },
+    {
+      "type": "question",
+      "qText": "10. -COOH अभिक्रियाशील मूलक को क्या कहते हैं?",
+      "years": "(BSEB 2017)",
+      "options": ["(A) एल्डिहाइड", "(B) अम्ल (कार्बोक्सिलिक)", "(C) कीटोन", "(D) ईथर"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "11. एथिल अल्कोहल (या इथेनॉल) का IUPAC नाम (या अणु सूत्र) है:",
+      "years": "(BSEB 2016, 2023)",
+      "options": ["(A) मेथेनॉल", "(B) इथेनॉल (C₂H₅OH)", "(C) प्रोपेनॉल", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "12. निम्नलिखित में कौन असंतृप्त हाइड्रोकार्बन है?",
+      "years": "(BSEB 2023)",
+      "options": ["(A) CH₄", "(B) C₂H₆", "(C) C₂H₄", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "13. एक अणुसूत्र, परन्तु विभिन्न संरचना सूत्र वाले यौगिक क्या कहलाते हैं?",
+      "years": "(BSEB 2017, 2021)",
+      "options": ["(A) बहुलक", "(B) समावयवी", "(C) अपरूप", "(D) कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "14. निम्नलिखित में कौन कार्बन के अपरूप हैं?",
+      "years": "(BSEB 2021)",
+      "options": ["(A) ग्रैफाइट", "(B) हीरा", "(C) फुलरीन", "(D) इनमें से सभी"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "15. निम्नलिखित में कौन आयनिक यौगिक नहीं है?",
+      "years": "(BSEB 2025 Model, Model 2026)",
+      "options": ["(A) CaCl₂", "(B) CO₂", "(C) KCl", "(D) HCN"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "16. सबसे कठोर प्राकृतिक पदार्थ है:",
+      "years": "(BSEB 2019, Model 2026)",
+      "options": ["(A) लोहा", "(B) सोना", "(C) चांदी", "(D) हीरा"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "17. हाइड्रोजन के दो परमाणुओं के बीच कौन सा आबंध बनता है?",
+      "years": "(Model 2026)",
+      "options": ["(A) त्रि-आबंध", "(B) द्वि-आबंध", "(C) एक-आबंध", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "18. निम्नांकित में कौन-सी गैस धातुओं को जोड़ने (वेल्डिंग) में प्रयुक्त होती है?",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) एथाइन (Ethyne)", "(B) एथेन", "(C) मिथेन", "(D) एथिलीन"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "19. उच्च वसा अम्लों के सोडियम लवण कहलाते हैं:",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) प्लास्टिक", "(B) रबर", "(C) अपमार्जक", "(D) साबुन"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "20. CH₃-O-C₂H₅ का IUPAC नाम है:",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) मेथॉक्सी इथेन", "(B) प्रोपेनोन", "(C) मेथॉक्सी मेथेन", "(D) ऐथिल मेथिल ईथर"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "21. चीनी का रासायनिक सूत्र है:",
+      "years": "(Model 2026)",
+      "options": ["(A) CH₃CHO", "(B) C₆H₁₂O₆", "(C) C₁₂H₂₂O₁₁", "(D) CH₃COOH"],
+      "correctIndex": 2
+    },
+    {
+      "type": "end",
+      "title": "धन्यवाद",
+      "subtitle": "Board Sathi",
+      "message": "हमेशा आपके साथ है",
+      "visualContent": "<svg viewBox='0 0 300 300' class='w-full h-full heart-pulse'><defs><linearGradient id='heartGradient' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:#ec4899;stop-opacity:0.9' /><stop offset='100%' style='stop-color:#be185d;stop-opacity:1' /></linearGradient><filter id='glow' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='5' result='coloredBlur'/><feMerge><feMergeNode in='coloredBlur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><path d='M150,250 C50,180 20,130 20,80 C20,40 50,20 90,20 C120,20 140,40 150,60 C160,40 180,20 210,20 C250,20 280,40 280,80 C280,130 250,180 150,250 Z' fill='rgba(255,255,255,0.05)' stroke='rgba(255,255,255,0.5)' stroke-width='2' filter='url(#glow)' /><path d='M150,240 C60,175 35,130 35,85 C35,55 55,35 85,35 C110,35 130,55 150,75 C170,55 190,35 215,35 C245,35 265,55 265,85 C265,130 240,175 150,240 Z' fill='url(#heartGradient)' opacity='0.8' transform='scale(0.9) translate(15,15)' /><path d='M60,60 Q80,40 100,60' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='3' stroke-linecap='round' /><circle cx='230' cy='70' r='5' fill='rgba(255,255,255,0.8)' /></svg>"
+    }
+  ]
+}

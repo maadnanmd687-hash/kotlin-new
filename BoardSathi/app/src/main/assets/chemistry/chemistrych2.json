@@ -1,0 +1,194 @@
+{
+  "subtitle": "ब्रह्मास्त्र सीरीज (PYQs + Model Set + Sent-Up) कक्षा 10",
+  "chapterName": "02: अम्ल, क्षारक एवं लवण",
+  "questionsCount": "22 Qs + Info",
+  "timerText": "15 Sec",
+  "pages": [
+    {
+      "type": "pre-welcome",
+      "content": "start-button"
+    },
+    {
+      "type": "welcome",
+      "title": "अम्ल, क्षारक एवं लवण",
+      "subtitle": "Class 10 Chemistry",
+      "message": "Start Quiz",
+      "visualContent": "<svg viewBox='0 0 300 200' class='w-full h-full'><defs><linearGradient id='acidGrad' x1='0%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='#a3e635'/><stop offset='100%' stop-color='#4d7c0f'/></linearGradient></defs><g transform='translate(180, 20)'><path d='M20,0 L20,100 Q20,130 50,130 Q80,130 80,100 L80,0' fill='none' stroke='#fff' stroke-width='3' /><rect x='25' y='60' width='50' height='60' rx='10' fill='url(#acidGrad)' opacity='0.8'><animate attributeName='height' values='60;70;60' dur='2s' repeatCount='indefinite'/></rect><circle cx='50' cy='140' r='5' fill='#a3e635'><animate attributeName='cy' values='140;200' dur='1.5s' repeatCount='indefinite'/><animate attributeName='opacity' values='1;0' dur='1.5s' repeatCount='indefinite'/></circle></g></svg>"
+    },
+    {
+      "type": "question",
+      "qText": "1. कोई विलयन नीले लिटमस पत्र को लाल कर देता है, इसका pH मान संभवतः क्या होगा?",
+      "years": "(BSEB 2017, 2018, 2021, 2023, 2024)",
+      "options": ["(A) 5", "(B) 7", "(C) 8", "(D) 10"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "2. विरंजक चूर्ण (Bleaching Powder) का रासायनिक सूत्र क्या है?",
+      "years": "(BSEB 2019, 2022, Sent-up 2026)",
+      "options": ["(A) CaOCl₂", "(B) CaO", "(C) CaCl₂", "(D) Ca(OH)₂"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "3. बेकिंग सोडा (Baking Soda) का रासायनिक सूत्र है:",
+      "years": "(BSEB 2020, 2022, 2023, 2024)",
+      "options": ["(A) Na₂CO₃", "(B) NaHCO₃", "(C) Ca(OH)₂", "(D) CaCO₃"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "4. शुद्ध जल का pH मान (या उदासीन विलयन का pH) कितना होता है?",
+      "years": "(BSEB 2013, 2016, 2018, 2022)",
+      "options": ["(A) 6", "(B) 7", "(C) 8", "(D) 9"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "5. लिटमस विलयन, जो बैंगनी रंग का रंजक होता है, यह किस पौधे से निकाला जाता है?",
+      "years": "(BSEB 2023)",
+      "options": ["(A) लाइकेन", "(B) लाल पत्तागोभी", "(C) हल्दी", "(D) पेटुनिया फूल"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "6. प्लास्टर ऑफ पेरिस (Plaster of Paris) का रासायनिक सूत्र है:",
+      "years": "(BSEB 2018, 2021, 2024)",
+      "options": ["(A) CaSO₄·2H₂O", "(B) CaSO₄·½H₂O", "(C) CaCO₃", "(D) CaOCl₂"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "7. धावन सोडा (Washing Soda) का रासायनिक सूत्र क्या है?",
+      "years": "(BSEB 2017, 2019, 2020, 2021, Sent-up 2026)",
+      "options": ["(A) Na₂CO₃·10H₂O", "(B) NaHCO₃", "(C) NaCl", "(D) NaOH"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "8. हमारे उदर (पेट) में कौन सा अम्ल उत्पन्न होता है?",
+      "years": "(BSEB 2020, Sent-up 2026)",
+      "options": ["(A) सल्फ्यूरिक अम्ल", "(B) हाइड्रोक्लोरिक अम्ल (HCl)", "(C) नाइट्रिक अम्ल", "(D) एसिटिक अम्ल"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "9. चींटी के डंक में कौन सा अम्ल पाया जाता है?",
+      "years": "(BSEB 2019, 2021)",
+      "options": ["(A) एसिटिक अम्ल", "(B) फॉर्मिक अम्ल (मेथेनोइक)", "(C) सिट्रिक अम्ल", "(D) लैक्टिक अम्ल"],
+      "correctIndex": 1
+    },
+    {
+      "type": "welcome",
+      "title": "प्राकृतिक अम्ल (Chart 1)",
+      "subtitle": "महत्वपूर्ण जानकारी",
+      "message": "अगला चार्ट देखें",
+      "visualContent": "<div class='w-full p-2 text-sm text-white bg-gray-900 rounded-lg'><table class='w-full border border-gray-600'><thead class='bg-gray-800 text-pink-400'><tr><th class='p-2 border border-gray-600'>स्रोत</th><th class='p-2 border border-gray-600'>अम्ल</th></tr></thead><tbody><tr><td class='p-2 border border-gray-600 text-center'>चींटी/नेटल डंक</td><td class='p-2 border border-gray-600 text-center text-blue-300'>मेथेनोइक</td></tr><tr><td class='p-2 border border-gray-600 text-center'>नींबू / संतरा</td><td class='p-2 border border-gray-600 text-center text-blue-300'>सिट्रिक</td></tr><tr><td class='p-2 border border-gray-600 text-center'>इमली</td><td class='p-2 border border-gray-600 text-center text-blue-300'>टार्टरिक</td></tr></tbody></table></div>"
+    },
+    {
+      "type": "welcome",
+      "title": "प्राकृतिक अम्ल (Chart 2)",
+      "subtitle": "परीक्षा उपयोगी",
+      "message": "प्रश्नों पर वापस",
+      "visualContent": "<div class='w-full p-2 text-sm text-white bg-gray-900 rounded-lg'><table class='w-full border border-gray-600'><thead class='bg-gray-800 text-pink-400'><tr><th class='p-2 border border-gray-600'>स्रोत</th><th class='p-2 border border-gray-600'>अम्ल</th></tr></thead><tbody><tr><td class='p-2 border border-gray-600 text-center'>टमाटर</td><td class='p-2 border border-gray-600 text-center text-blue-300'>ऑक्जेलिक</td></tr><tr><td class='p-2 border border-gray-600 text-center'>खट्टा दूध (दही)</td><td class='p-2 border border-gray-600 text-center text-blue-300'>लैक्टिक</td></tr><tr><td class='p-2 border border-gray-600 text-center'>सिरका</td><td class='p-2 border border-gray-600 text-center text-blue-300'>एसिटिक</td></tr></tbody></table></div>"
+    },
+    {
+      "type": "question",
+      "qText": "10. टूथपेस्ट (Toothpaste) की प्रकृति कैसी होती है?",
+      "years": "(BSEB 2018, Model 2026)",
+      "options": ["(A) अम्लीय", "(B) क्षारीय", "(C) उदासीन", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "11. मिल्क ऑफ मैग्नीशिया (Milk of Magnesia) का pH मान है?",
+      "years": "(BSEB 2022, 2023, 2024, Model 2026)",
+      "options": ["(A) 7", "(B) 8", "(C) 9", "(D) 10.5"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "12. जिप्सम का रासायनिक सूत्र क्या है?",
+      "years": "(BSEB 2020, 2024)",
+      "options": ["(A) CaSO₄·2H₂O", "(B) CaSO₄·½H₂O", "(C) CaCO₃", "(D) NaHCO₃"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "13. अम्ल वर्षा के जल का pH मान होना चाहिए?",
+      "years": "(BSEB 2021)",
+      "options": ["(A) 5.6 से कम", "(B) 5.6 से अधिक", "(C) 7.0", "(D) 7.0 से अधिक"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "14. टार्टरिक अम्ल निम्नलिखित में से किसमें पाया जाता है?",
+      "years": "(BSEB 2020)",
+      "options": ["(A) टमाटर", "(B) संतरा", "(C) सिरका", "(D) इमली"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "15. ऑक्जेलिक अम्ल का प्राकृतिक स्रोत है?",
+      "years": "(BSEB 2018, 2020)",
+      "options": ["(A) संतरा", "(B) टमाटर", "(C) सिरका", "(D) इमली"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "16. खड़िया (Chalk) का रासायनिक सूत्र क्या होता है?",
+      "years": "(BSEB 2017)",
+      "options": ["(A) MgCO₃", "(B) CaO", "(C) CaCO₃", "(D) Ca(HCO₃)₂"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "17. अम्लीय विलयन का pH मान होता है?",
+      "years": "(BSEB 2016)",
+      "options": ["(A) 7 से अधिक", "(B) 7 से कम", "(C) 7 के बराबर", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "18. सिरका (या एसिटिक अम्ल) में कौन सा अम्ल पाया जाता है?",
+      "years": "(BSEB 2018, 2021, Sent-up 2026)",
+      "options": ["(A) गंधकाम्ल", "(B) हाइड्रोक्लोरिक अम्ल", "(C) फॉर्मिक अम्ल", "(D) एसिटिक अम्ल"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "19. NaHSO₄ है:",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) उदासीन लवण", "(B) अम्लीय लवण", "(C) क्षारकीय लवण", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "20. निम्नांकित में से कौन बुझा हुआ चूना है?",
+      "years": "(Model 2026)",
+      "options": ["(A) CaO", "(B) CaCO₃", "(C) Ca(OH)₂", "(D) Ca"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "21. नींबू में कौन-सा अम्ल होता है?",
+      "years": "(Model 2026)",
+      "options": ["(A) सिट्रिक अम्ल", "(B) लैक्टिक अम्ल", "(C) ऐसीटिक अम्ल", "(D) फॉर्मिक अम्ल"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "22. चूना जल का रासायनिक नाम है:",
+      "years": "(Model 2026)",
+      "options": ["(A) बुझा चुना", "(B) कैल्सियम हाइड्रोक्साइड", "(C) कली चुना", "(D) कैल्सियम ऑक्साइड"],
+      "correctIndex": 1
+    },
+    {
+      "type": "end",
+      "title": "धन्यवाद",
+      "subtitle": "Board Sathi",
+      "message": "हमेशा आपके साथ है",
+      "visualContent": "<svg viewBox='0 0 300 300' class='w-full h-full heart-pulse'><defs><linearGradient id='heartGradient' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:#ec4899;stop-opacity:0.9' /><stop offset='100%' style='stop-color:#be185d;stop-opacity:1' /></linearGradient><filter id='glow' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='5' result='coloredBlur'/><feMerge><feMergeNode in='coloredBlur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><path d='M150,250 C50,180 20,130 20,80 C20,40 50,20 90,20 C120,20 140,40 150,60 C160,40 180,20 210,20 C250,20 280,40 280,80 C280,130 250,180 150,250 Z' fill='rgba(255,255,255,0.05)' stroke='rgba(255,255,255,0.5)' stroke-width='2' filter='url(#glow)' /><path d='M150,240 C60,175 35,130 35,85 C35,55 55,35 85,35 C110,35 130,55 150,75 C170,55 190,35 215,35 C245,35 265,55 265,85 C265,130 240,175 150,240 Z' fill='url(#heartGradient)' opacity='0.8' transform='scale(0.9) translate(15,15)' /><path d='M60,60 Q80,40 100,60' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='3' stroke-linecap='round' /><circle cx='230' cy='70' r='5' fill='rgba(255,255,255,0.8)' /></svg>"
+    }
+  ]
+}

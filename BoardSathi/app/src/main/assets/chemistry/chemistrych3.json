@@ -1,0 +1,159 @@
+{
+  "subtitle": "ब्रह्मास्त्र सीरीज (PYQs + Model Set + Sent-Up)",
+  "chapterName": "03: धातु एवं अधातु",
+  "questionsCount": "18 Qs + Info",
+  "timerText": "15 Sec",
+  "pages": [
+    {
+      "type": "pre-welcome",
+      "content": "start-button"
+    },
+    {
+      "type": "welcome",
+      "title": "धातु एवं अधातु",
+      "subtitle": "Class 10 Chemistry",
+      "message": "Start Quiz",
+      "visualContent": "<svg viewBox='0 0 300 300' style='width:100%; height:100%;' preserveAspectRatio='xMidYMid meet'><defs><radialGradient id='goldAtomGrad' cx='50%' cy='50%' r='50%'><stop offset='0%' stop-color='#fbbf24'/><stop offset='100%' stop-color='#b45309'/></radialGradient></defs><circle cx='150' cy='150' r='30' fill='url(#goldAtomGrad)' stroke='#fff' stroke-width='2' /><ellipse cx='150' cy='150' rx='100' ry='30' fill='none' stroke='#fbbf24' stroke-width='2' opacity='0.8'><animateTransform attributeName='transform' type='rotate' from='0 150 150' to='360 150 150' dur='6s' repeatCount='indefinite'/></ellipse><ellipse cx='150' cy='150' rx='100' ry='30' fill='none' stroke='#fbbf24' stroke-width='2' opacity='0.8'><animateTransform attributeName='transform' type='rotate' from='0 150 150' to='360 150 150' dur='7s' repeatCount='indefinite' values='0 150 150; 360 150 150' /><animateTransform attributeName='transform' type='rotate' additive='sum' from='60 150 150' to='60 150 150' dur='1s' /></ellipse><ellipse cx='150' cy='150' rx='100' ry='30' fill='none' stroke='#fbbf24' stroke-width='2' opacity='0.8'><animateTransform attributeName='transform' type='rotate' from='0 150 150' to='360 150 150' dur='8s' repeatCount='indefinite' /><animateTransform attributeName='transform' type='rotate' additive='sum' from='-60 150 150' to='-60 150 150' dur='1s' /></ellipse><circle cx='250' cy='150' r='6' fill='#fff'><animateTransform attributeName='transform' type='rotate' from='0 150 150' to='360 150 150' dur='6s' repeatCount='indefinite'/></circle></svg>"
+    },
+    {
+      "type": "question",
+      "qText": "1. कौन सा अधातु कमरे के ताप पर द्रव होता है?",
+      "years": "(BSEB 2020, 2022, 2024)",
+      "options": ["(A) मर्करी (पारा)", "(B) ब्रोमीन", "(C) सल्फर", "(D) आयोडीन"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "2. कौन सी धातु कमरे के ताप पर द्रव अवस्था में पाई जाती है?",
+      "years": "(BSEB 2021, 2023)",
+      "options": ["(A) सोडियम", "(B) ब्रोमीन", "(C) पारा (मर्करी)", "(D) लोहा"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "3. बॉक्साइट निम्नलिखित में से किस धातु का मुख्य अयस्क है?",
+      "years": "(BSEB 2016, 2020, 2023)",
+      "options": ["(A) लोहा", "(B) कैल्शियम", "(C) सोडियम", "(D) एल्यूमिनियम"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "4. कौन सी अधातु (या पदार्थ) विद्युत की सुचालक होती है?",
+      "years": "(BSEB 2017, 2019, 2022, 2024)",
+      "options": ["(A) सल्फर", "(B) ग्रेफाइट", "(C) आयोडीन", "(D) हीरा"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "5. निम्नलिखित में से किस धातु को चाकू से आसानी से काटा जा सकता है?",
+      "years": "(BSEB 2018, 2020, 2021)",
+      "options": ["(A) एल्यूमिनियम (Al)", "(B) सोडियम (Na)", "(C) मैग्नीशियम (Mg)", "(D) लोहा (Fe)"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "6. कौन सी अधातु चमकीली होती है?",
+      "years": "(BSEB 2020, 2024)",
+      "options": ["(A) सल्फर", "(B) कार्बन", "(C) आयोडीन", "(D) ब्रोमीन"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "7. सीसा (Lead) और टिन (Tin) की मिश्रधातु को कहते हैं:",
+      "years": "(BSEB 2019)",
+      "options": ["(A) सोल्डर", "(B) स्टील", "(C) पीतल", "(D) काँसा"],
+      "correctIndex": 0
+    },
+    {
+      "type": "question",
+      "qText": "8. सिनेबार (Cinnabar) किस धातु का अयस्क है?",
+      "years": "(BSEB 2018)",
+      "options": ["(A) जिंक", "(B) कॉपर", "(C) मर्करी (पारा)", "(D) एल्यूमिनियम"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "9. सबसे अधिक अभिक्रियाशील (reactive) धातु है:",
+      "years": "(BSEB 2016, 2017, 2018)",
+      "options": ["(A) सोना (Au)", "(B) सोडियम (Na)", "(C) पोटैशियम (K)", "(D) लोहा (Fe)"],
+      "correctIndex": 2
+    },
+    {
+      "type": "welcome",
+      "title": "सक्रियता श्रेणी",
+      "subtitle": "सबसे ताकतवर धातु कौन?",
+      "message": "आगे बढ़ें",
+      "visualContent": "<div class='w-full p-2 text-sm text-white bg-gray-900 rounded-lg'><table class='w-full border border-gray-600'><thead class='bg-gray-800 text-yellow-400'><tr><th class='p-2'>संकेत</th><th class='p-2'>धातु</th><th class='p-2'>प्रकृति</th></tr></thead><tbody><tr class='bg-red-900'><td class='p-2 text-center'>K</td><td class='p-2 text-center'>पोटैशियम</td><td class='p-2 text-center text-xs'>सबसे अधिक क्रियाशील</td></tr><tr class='bg-red-800'><td class='p-2 text-center'>Na</td><td class='p-2 text-center'>सोडियम</td><td class='p-2 text-center text-xs'>अधिक क्रियाशील</td></tr><tr class='bg-gray-700'><td class='p-2 text-center'>Ca</td><td class='p-2 text-center'>कैल्शियम</td><td class='p-2 text-center text-xs'>मध्यम</td></tr><tr class='bg-green-800'><td class='p-2 text-center'>Au</td><td class='p-2 text-center'>सोना</td><td class='p-2 text-center text-xs'>सबसे कम क्रियाशील</td></tr></tbody></table></div>"
+    },
+    {
+      "type": "question",
+      "qText": "10. पीतल (Brass) है:",
+      "years": "(BSEB 2016)",
+      "options": ["(A) धातु", "(B) अधातु", "(C) मिश्रधातु", "(D) उपधातु"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "11. कौन सा पदार्थ ऑक्सीजन से संयोग नहीं करता है?",
+      "years": "(BSEB 2021)",
+      "options": ["(A) ताँबा", "(B) गोल्ड (सोना)", "(C) जिंक", "(D) पोटैशियम"],
+      "correctIndex": 1
+    },
+    {
+      "type": "question",
+      "qText": "12. लोहे पर जिंक लेपित करने की क्रिया को कहते हैं:",
+      "years": "(BSEB 2021)",
+      "options": ["(A) विद्युत लेपन", "(B) संक्षारण", "(C) गैल्वनीकरण", "(D) पानी चढ़ाना"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "13. जस्ता (Zinc) का अयस्क है-",
+      "years": "(Model 2026)",
+      "options": ["(A) बॉक्साइट", "(B) सोडियम क्लोराइड", "(C) सिनाबार", "(D) जिंक ब्लेंड"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "14. वह धातु जो सिर्फ अम्लराज (aqua regia) में घुलता है, वह है-",
+      "years": "(Model 2026)",
+      "options": ["(A) Fe", "(B) Cu", "(C) Au (Gold)", "(D) Al"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "15. स्कूल की घंटी धातु की बनी होती है, क्योंकि यहः",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) एक चालक है", "(B) तन्य है", "(C) सोनोरस (ध्वनिक) है", "(D) आघातवर्ध्य है"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "16. टाइटेनियम, क्रोमियम, मैंगनीज तथा जिरकोनियम धातुओं को कहा जाता है:",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) प्राचीनतम धातु", "(B) महत्वपूर्ण धातु", "(C) सामरिक धातु", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 2
+    },
+    {
+      "type": "question",
+      "qText": "17. शुद्ध सोना है:",
+      "years": "(Sent-up 2026)",
+      "options": ["(A) 16 कैरेट", "(B) 22 कैरेट", "(C) 23 कैरेट", "(D) 24 कैरेट"],
+      "correctIndex": 3
+    },
+    {
+      "type": "question",
+      "qText": "18. निम्नलिखित में कौन विद्युत ऋणात्मक होते है?",
+      "years": "(Model 2026)",
+      "options": ["(A) अधातु", "(B) धातु", "(C) मिश्रधातु", "(D) इनमें से कोई नहीं"],
+      "correctIndex": 0
+    },
+    {
+      "type": "end",
+      "title": "धन्यवाद",
+      "subtitle": "Board Sathi",
+      "message": "हमेशा आपके साथ है",
+      "visualContent": "<svg viewBox='0 0 300 300' class='w-full h-full heart-pulse'><defs><linearGradient id='heartGradient' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:#ec4899;stop-opacity:0.9' /><stop offset='100%' style='stop-color:#be185d;stop-opacity:1' /></linearGradient><filter id='glow' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='5' result='coloredBlur'/><feMerge><feMergeNode in='coloredBlur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><path d='M150,250 C50,180 20,130 20,80 C20,40 50,20 90,20 C120,20 140,40 150,60 C160,40 180,20 210,20 C250,20 280,40 280,80 C280,130 250,180 150,250 Z' fill='rgba(255,255,255,0.05)' stroke='rgba(255,255,255,0.5)' stroke-width='2' filter='url(#glow)' /><path d='M150,240 C60,175 35,130 35,85 C35,55 55,35 85,35 C110,35 130,55 150,75 C170,55 190,35 215,35 C245,35 265,55 265,85 C265,130 240,175 150,240 Z' fill='url(#heartGradient)' opacity='0.8' transform='scale(0.9) translate(15,15)' /><path d='M60,60 Q80,40 100,60' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='3' stroke-linecap='round' /><circle cx='230' cy='70' r='5' fill='rgba(255,255,255,0.8)' /></svg>"
+    }
+  ]
+}
